@@ -1,0 +1,47 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname powmeet ".";
+NOTE: Library POWMEET assigned path=..
+3          /* stand-in rows with the cleaned column shape export.sas writes out */
+4          data powmeet.meet;
+5            input meetID MeetName :$20.;
+6            datalines;
+10         ;
+11         run;
+NOTE: DATA POWMEET.MEET
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set POWMEET.MEET has 3 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+12         data powmeet.powerlift;
+13           input meetID Name :$12. Sex :$1. best3squatkg best3benchkg best3deadliftkg;
+14           datalines;
+18         ;
+19         run;
+NOTE: DATA POWMEET.POWERLIFT
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set POWMEET.POWERLIFT has 3 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+20
+21         proc export data=powmeet.meet
+22             outfile="./Meets.xlsx"
+23             dbms=xlsx;
+24         run;
+NOTE: PROC EXPORT data=POWMEET.MEET outfile=./Meets.xlsx
+
+NOTE: Exported 3 rows to ./Meets.xlsx.
+25
+26         proc export data=powmeet.powerlift
+27             outfile="./Powerlifts.xlsx"
+28             dbms=xlsx;
+29         run;
+NOTE: PROC EXPORT data=POWMEET.POWERLIFT outfile=./Powerlifts.xlsx
+
+NOTE: Exported 3 rows to ./Powerlifts.xlsx.

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_cleaning",
+  "source_file": "cleaning.sas",
+  "source_blob_sha": "6560e1585993c83d041bd9c28db1b73d54335f12",
+  "source_commit": "6b6a2943e54a353de4e3f6f6fd1f51fdb3136a5d",
+  "notes": "Drops the unused columns and de-duplicates both tables by meetID; the two POWMEET tables are stood in by a few inline rows in the autoexec, script.sas is cleaning.sas unmodified."
+}
