@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_export",
+  "source_file": "export.sas",
+  "source_blob_sha": "4fffdeb581c630068898c62f5ea8c93a79be3514",
+  "source_commit": "6b6a2943e54a353de4e3f6f6fd1f51fdb3136a5d",
+  "notes": "Exports both tables to xlsx; the only edit is the output folder, changed from the author's SAS Studio path to ./, and the two tables are stood in by inline rows in the autoexec."
+}

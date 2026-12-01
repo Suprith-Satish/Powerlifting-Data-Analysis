@@ -1,0 +1,77 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname powmeet ".";
+NOTE: Library POWMEET assigned path=..
+3          /* stand-in rows with the column shape cleaning.sas reads */
+4          data powmeet.meet;
+5            input meetID MeetPath :$12. MeetTown :$10. MeetState :$4. MeetName :$20.;
+6            datalines;
+11         ;
+12         run;
+NOTE: DATA POWMEET.MEET
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set POWMEET.MEET has 4 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+13         data powmeet.powerlift;
+14           input meetID Name :$12. Sex :$1. squat4kg bench4kg deadlift4kg wilks best3squatkg best3benchkg best3deadliftkg;
+15           datalines;
+20         ;
+21         run;
+NOTE: DATA POWMEET.POWERLIFT
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set POWMEET.POWERLIFT has 4 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+22
+23         data powmeet.meet;
+24         	set powmeet.meet (drop= MeetPath MeetTown MeetState);
+25         run;
+NOTE: DATA POWMEET.MEET
+
+
+NOTE: There were 4 observations read from the data set POWMEET.MEET.
+NOTE: The data set POWMEET.MEET has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26
+27         data powmeet.powerlift;
+28         	set powmeet.powerlift (drop= squat4kg bench4kg deadlift4kg wilks);
+29         run;
+NOTE: DATA POWMEET.POWERLIFT
+
+
+NOTE: There were 4 observations read from the data set POWMEET.POWERLIFT.
+NOTE: The data set POWMEET.POWERLIFT has 4 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30
+31         proc sort data= powmeet.meet out=powmeet.meet nodup;
+32         by meetID;
+33         run;
+NOTE: PROC SORT data=POWMEET.MEET
+
+NOTE: There were 4 observations read from the data set POWMEET.MEET.
+NOTE: 1 duplicate observations were deleted.
+NOTE: The data set POWMEET.MEET has 3 observations and 2 variables.
+NOTE: PROC SORT statement used.
+34
+35
+36         proc sort data= powmeet.powerlift out=powmeet.powerlift nodup;
+37         by meetID;
+38         run;
+NOTE: PROC SORT data=POWMEET.POWERLIFT
+
+NOTE: There were 4 observations read from the data set POWMEET.POWERLIFT.
+NOTE: 1 duplicate observations were deleted.
+NOTE: The data set POWMEET.POWERLIFT has 3 observations and 6 variables.
+NOTE: PROC SORT statement used.
+39

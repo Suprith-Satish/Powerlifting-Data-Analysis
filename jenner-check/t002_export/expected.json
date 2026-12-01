@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-01T05:33:15.856748Z",
+  "_captured_run_id": "r_a9d0e5ab2c8742a1aba1d63daf972ad5",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set POWMEET.MEET has 3 observations and 2 variables.",
+    "NOTE: The data set POWMEET.POWERLIFT has 3 observations and 6 variables.",
+    "NOTE: Exported 3 rows to ./Meets.xlsx.",
+    "NOTE: Exported 3 rows to ./Powerlifts.xlsx."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

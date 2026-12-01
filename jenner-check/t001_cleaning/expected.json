@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-01T05:33:15.855916Z",
+  "_captured_run_id": "r_f9340df92948446d89be8f0ae1a86422",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set POWMEET.MEET has 4 observations and 5 variables.",
+    "NOTE: The data set POWMEET.POWERLIFT has 4 observations and 10 variables.",
+    "NOTE: The data set POWMEET.MEET has 4 observations and 2 variables.",
+    "NOTE: The data set POWMEET.POWERLIFT has 4 observations and 6 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
